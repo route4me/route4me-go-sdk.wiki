@@ -1,4 +1,4 @@
-Zones service let's you see all users on your account.
+Users service let's you see all users on your account.
 
 ## Creating Service
 
