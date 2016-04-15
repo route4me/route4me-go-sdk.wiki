@@ -50,3 +50,5 @@ Most of the time any function associated with the Service takes **\*Query** inst
 For instance: ``routing.GetRoute(*RouteQuery)``
 
 You can read more about each service by clicking appropriate links in the sidebar.
+
+Look at *_test.go* files, they contain basic use-case examples for specific services.
