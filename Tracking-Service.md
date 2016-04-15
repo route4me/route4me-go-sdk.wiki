@@ -1,0 +1,43 @@
+Tracking service let's you set the current GPS position for a specific device and route.
+
+## Creating Service
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/tracking"
+	"github.com/route4me/route4me-go-sdk/routing" //You might need routing for device type
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &tracking.Service{Client: client}
+}
+```
+
+## Endpoints
+
+### Setting GPS position
+
+To set the GPS position you have to obtain `route-id` first. [Learn how to do that](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service).
+
+```go
+query := &GPS{
+	RouteID:         "route-id",
+	Latitude:        33.14384,
+	Longitude:       -83.22466,
+	Course:          1,
+	Speed:           120,
+	DeviceType:      routing.IPad,
+	MemberID:        1,
+	DeviceGUID:      "TEST_GPS",
+	DeviceTimestamp: "2014-06-14 17:43:35",
+}
+_, err = service.SetGPS(query)
+if err != nil {
+	//handle errors
+	return
+}
+```
+
+You can look at service's [test file](https://github.com/route4me/route4me-go-sdk/blob/master/tracking/tracking_test.go) for more implementation details.
