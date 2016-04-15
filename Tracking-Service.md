@@ -22,7 +22,7 @@ func main() {
 To set the GPS position you have to obtain `route-id` first. [Learn how to do that](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service).
 
 ```go
-query := &GPS{
+query := &tracking.GPS{
 	RouteID:         "route-id",
 	Latitude:        33.14384,
 	Longitude:       -83.22466,
