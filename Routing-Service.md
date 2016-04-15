@@ -1,6 +1,6 @@
 Routing service is the main service you will use. It provides a wrapper for most of the route4me functionality:
-- Managing(running, updating, removing, fetching) optimizations
-- Managing(adding, updating, removing, fetching) routes
+- Managing(running, updating, fetching) optimizations
+- Managing(updating, fetching) routes
 
 ## Creating Service
 
@@ -21,6 +21,10 @@ Examples written below assume that you have an []*Address under `addresses` vari
 You can find the struct definition [here](https://github.com/route4me/route4me-go-sdk/blob/master/routing/address.go). Member names should be self-descriptive. If something's unclear leave an issue or contact support.
 
 ## Routes
+
+* A Route is a collection of addresses usually sorted in the most optimal sequence
+* One route can have many addresses
+* Each address can have attributes, constraints, and metadata which influence the way the route is sequenced
 
 ### Getting Route
 
@@ -68,12 +72,129 @@ if err != nil {
 }
 ```
 
+### Updating Route
+
+In order to update the Route you need to have it's id(`route-id`). It's recommended to use [GetTeamRoutes]https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service#getting-team-routes) to fetch instances.
+
+* Updating a route supports the reoptimize=1 parameter, which reoptimizes only that route. Also supports the parameters from GET.
+* By sending recompute_directions=1 we request that the route directions be recomputed (note that this does happen automatically if certain properties of the route are updated, such as stop sequence_no changes or round-tripness)
+* After updating the route there is no guarantee that the route_destination_id values are preserved! It may create copies resulting in new destination IDs, especially when dealing with multiple depots. 
+
+```go
+updated, err := service.UpdateRoute(route)
+if err != nil {
+	//handle errors
+	return
+}
+//do something with updated route
+```
+
+### Duplicating Route
+
+Duplicates the route by accepting `route-id`. The duplicated route has all the same metadata and account ownership information as the original route. However, route notes and visited status flags are not copied into the new route. The name of the new route is automatically appended with the string " (Duplicate)" to indicate that the route is a duplicate route. There is currently no special designation inside the database to indicate that a route originated from another route.
+
+```go
+duplicated, err := service.DuplicateRoute(`route-id`)
+if err != nil {
+	//handle errors
+	return
+}
+```
+
 ## Optimizations
 
-### Run
+* An Optimization Problem is a collection of addresses that need to be visited. 
+* The optimization problem takes into consideration all of the addresses that need to be visited and all the constraints associated with each address and depot.
+* It is preferable to create an optimization problem with as many orders in it as possible, so that the optimization engine is able to consider the entire problem set.
+* This is different from a Route, which is a sequence of addresses that need to be visited by a single vehicle and a single driver in a fixed time period. Solving an Optimization Problem results in a number of routes. Possibly in the future they may also be recurring.
 
-#### Multiple
+### Getting Optimizations
 
+```go
+optimizations, err := service.GetOptimizations(&RouteQuery{Limit: 5})
+if err != nil {
+	//handle errors
+	return
+}
+//do something with optimizations
+```
 
+### Getting a single optimization
+
+In order to get a single optimization you need to obtain the ID. You can do it by calling [GetOptimizations](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service/_edit#getting-optimizations)
+
+```go
+optimization, err = service.GetOptimization(&OptimizationParameters{ProblemID: optimizations[0].ProblemID})
+if err != nil {
+	//handler errors
+	return
+}
+//do something with optimization
+```
+
+### Running optimization
+
+There are multiple configurations of running the route.
+[Examples](https://github.com/route4me/route4me-csharp-sdk/tree/master/Route4MeSDKTest/Examples) from C# SDK might be helpful to understand the whole process.
+
+Let's take a look at AlgorithmType:
+```go
+//AlgorithmType is a type of algorithm used for optimization
+type AlgorithmType uint
+
+const (
+	//TSP stands for single depot, single driver route
+	TSP AlgorithmType = iota + 1
+	//VRP stands for single depot, multiple driver, no constraints, no time windows, no capacities
+	VRP
+	//CVRP_TW_SD stands for single depot, multiple driver, capacitated, time windows
+	CVRP_TW_SD
+	//CVRP_TW_MD stands for multiple depot, multiple driver, capacitated, time windows
+	CVRP_TW_MD
+	//TSP_TW stands for single depot, single driver, time windows
+	TSP_TW
+	//TSP_TW_CR stands for single depot, single driver, time windows, continuous optimization (minimal location shifting)
+	TSP_TW_CR
+	//BBCVRP stands for shifts addresses from one route to another over time on a recurring schedule
+	BBCVRP
+)
+```
+These options describe what type of optimization should be created.
+We need to specify [`RouteParameters`](https://github.com/route4me/route4me-go-sdk/blob/master/routing/parameters.go#L70)
+
+```go
+routeParams := &routing.RouteParameters{
+	AlgorithmType:        routing.CVRP_TW_MD,
+	Name:                 "Multiple Depot, Multiple Driver",
+	RouteDate:            time.Now().Unix(),
+	RouteTime:            60 * 60 * 7,
+	RouteMaxDuration:     86400,
+	VehicleCapacity:      1,
+	VehicleMaxDistanceMI: 1000,
+	Optimize:             routing.Distance,
+	DistanceUnit:         routing.Miles,
+	DeviceType:           routing.Web,
+	TravelMode:           routing.Driving,
+}
+```
+
+Members should be self-descriptive, they correspond to the route4me web UI.
+
+Once route parameters are set up we need to wrap it with addresses and execute the optimization.
+
+```go
+optParams := &routing.OptimizationParameters{
+	Addresses:  addresses,
+	Parameters: routeParams,
+}
+optimization, err := service.RunOptimization(optParams)
+if err != nil {
+	//handle errors
+	return
+}
+//do something with optimization
+```
+
+The returned object will not contain the optimized route, you have to keep calling [GetOptimization](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service/#getting-optimizations) to fetch the current status.
 
 You can look at service's [test file](https://github.com/route4me/route4me-go-sdk/blob/master/routing/routing_test.go) for more implementation details.
