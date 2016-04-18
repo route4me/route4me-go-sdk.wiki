@@ -11,6 +11,9 @@ The root package name is `route4me`.
 # First steps
 The first step to start using Route4Me Go SDK is to create a client.
 
+## Demo API Key Restrictions
+The default demo API Key 11111111111111111111111111111111 only permits you to test and optimize routes using a predefined list of lat/lng coordinates.
+
 ## Creating client with default timeout
 
 ```go 
@@ -52,3 +55,4 @@ For instance: ``routing.GetRoute(*RouteQuery)``
 You can read more about each service by clicking appropriate links in the sidebar.
 
 Look at *_test.go* files, they contain basic use-case examples for specific services.
+
