@@ -16,6 +16,25 @@ func main() {
 
 ## Endpoints
 
+### Adding zone
+
+Territory shapes are specified [here](https://github.com/route4me/route4me-go-sdk/blob/master/zones/models.go#L22)
+
+```go
+zone := &zones.AvoidanceZone{
+	Name:  "Some zone",
+	Color: "beeeee", //hexadecimal color
+	Territory: Territory{
+		Type: zones.Circle, //Type of an area
+		Data: []string{"37.569752822786455,-77.47833251953125", "5000"},
+	},
+}
+newZone, err := service.Add(zone)
+if err != nil {
+	//handle errors
+	return
+}
+```
 ### Getting zones
 
 By specifying `DeviceID` member in `Query` struct you can filter avoidance zone returned.
