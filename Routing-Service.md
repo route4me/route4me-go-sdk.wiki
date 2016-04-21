@@ -25,7 +25,10 @@ You can find the struct definition [here](https://github.com/route4me/route4me-g
 In order to get an address you have to acquire `route-id` and `route-destination-id`. You can extract that data from [here](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service#getting-route).
 
 ```go
-address, err = service.GetAddress(&routing.AddressQuery{RouteID: "route-id", RouteDestinationID: "route-destination-id"})
+address, err = service.GetAddress(&routing.AddressQuery{RouteID: "route-id",
+RouteDestinationID: "route-destination-id",
+Notes: true, //If this is set to true all notes associated with this address will be returned.
+})
 if err != nil {
 	//handle errors
 	return
