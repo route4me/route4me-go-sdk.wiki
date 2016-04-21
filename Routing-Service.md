@@ -103,8 +103,8 @@ if err != nil {
 
 In order to update the Route you need to have it's id(`route-id`). It's recommended to use [GetTeamRoutes]https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service#getting-team-routes) to fetch instances.
 
-* Updating a route supports the reoptimize=1 parameter, which reoptimizes only that route. Also supports the parameters from GET.
-* By sending recompute_directions=1 we request that the route directions be recomputed (note that this does happen automatically if certain properties of the route are updated, such as stop sequence_no changes or round-tripness)
+* Updating a route supports the Reoptimize: True parameter, which reoptimizes only that route. Also supports the parameters from GET.
+* By sending RecomputeDirections=1 we request that the route directions be recomputed (note that this does happen automatically if certain properties of the route are updated, such as stop sequence_no changes or round-tripness)
 * After updating the route there is no guarantee that the route_destination_id values are preserved! It may create copies resulting in new destination IDs, especially when dealing with multiple depots. 
 
 ```go
