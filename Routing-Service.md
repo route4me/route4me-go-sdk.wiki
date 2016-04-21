@@ -20,6 +20,30 @@ func main() {
 Examples written below assume that you have an []*Address under `addresses` variable. It's a recurrent theme.
 You can find the struct definition [here](https://github.com/route4me/route4me-go-sdk/blob/master/routing/address.go). Member names should be self-descriptive. If something's unclear leave an issue or contact support.
 
+### Getting address
+
+In order to get an address you have to acquire `route-id` and `route-destination-id`. You can extract that data from [here](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service#getting-route).
+
+```go
+address, err = service.GetAddress(&routing.AddressQuery{RouteID: "route-id", RouteDestinationID: "route-destination-id"})
+if err != nil {
+	//handle errors
+	return
+}
+```
+
+### Updating address
+
+In order to update an address you have to have it's object first. You can get it by calling either [`GetRoute`](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service#getting-route) or [`GetAddress`](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service#getting-address)
+
+```go
+updated, err := service.UpdateAddress(address)
+if err != nil {
+	//handle errors
+	return
+}
+//do something with updated address
+```
 ## Routes
 
 * A Route is a collection of addresses usually sorted in the most optimal sequence
@@ -31,7 +55,7 @@ You can find the struct definition [here](https://github.com/route4me/route4me-g
 In order to get a route you need its ID (`route-id`). Not specifying the ID field will result in an error being returned.
 
 ```go
-route, err = service.GetRoute(&RouteQuery{ID: route-id})
+route, err = service.GetRoute(&routing.RouteQuery{ID: route-id})
 if err != nil {
 	//handle errors
 	return
@@ -41,7 +65,7 @@ if err != nil {
 ### Getting Team Routes
 
 ```go
-routes, err := service.GetTeamRoutes(&RouteQuery{Limit: 10, Offset: 5})
+routes, err := service.GetTeamRoutes(&routing.RouteQuery{Limit: 10, Offset: 5})
 if err != nil {
 	//handle errors
 	return
