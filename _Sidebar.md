@@ -2,7 +2,6 @@
 * [Activity](https://github.com/route4me/route4me-go-sdk/wiki/Activity-Service)
 * [Addressbook](https://github.com/route4me/route4me-go-sdk/wiki/Addressbook-Service)
 * [Routing](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service)
- * **Examples:**
  * [Single Driver Route 10 Stops](https://github.com/route4me/route4me-go-sdk/wiki/Single-Driver-Route-10-Stops)
  * [Single Driver Round Trip](https://github.com/route4me/route4me-go-sdk/wiki/Single-Driver-Round-Trip)
  * [Single Depot Multiple Driver No Time Windows](https://github.com/route4me/route4me-go-sdk/wiki/Single-Depot,-Multiple-Driver,-No-Time-Window)
