@@ -1,3 +1,4 @@
+```go
 client := &route4me.NewClient("11111111111111111111111111111111")
 service := &routing.Service{Client: client}
 addresses := []*routing.Address{
@@ -190,3 +191,4 @@ optParams := &routing.OptimizationParameters{
 	Parameters: routeParams,
 }
 _, err := service.RunOptimization(optParams)
+```
