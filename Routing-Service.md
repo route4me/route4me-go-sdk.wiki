@@ -195,6 +195,29 @@ if err != nil {
 //do something with optimization
 ```
 
+### Updating optimization
+Updating optimization allows you to add addresses to the process. You have to acquire `problem_id` in order to update it. Setting `reoptimize` to true will reoptimize the whole optimization.
+```go
+addresses := []Address{
+	//address to be added
+	Address{
+		AddressString: "717 5th Ave New York, NY 10021",
+		Alias:         "Giorgio Armani",
+		Latitude:      40.7669692,
+		Longitude:     -73.9693864,
+		Time:          0,
+	},
+}
+
+updated, err := service.UpdateOptimization(&OptimizationParameters{ProblemID: "problem_id", Addresses: addresses, Reoptimize: true})
+if err != nil {
+	//handle errors
+	return
+}
+// do something with updated optimization
+```
+
+
 ### Running optimization
 
 There are multiple configurations of running the route.
