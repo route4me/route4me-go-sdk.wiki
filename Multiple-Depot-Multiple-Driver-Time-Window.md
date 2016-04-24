@@ -1,4 +1,6 @@
 ```go
+client := &route4me.NewClient("11111111111111111111111111111111")
+service := &routing.Service{Client: client}
 addresses := []*routing.Address{
 	&routing.Address{AddressString: "455 S 4th St, Louisville, KY 40202",
 		IsDepot:         true,
@@ -638,24 +640,24 @@ addresses := []*routing.Address{
 		TimeWindowStart: 185853,
 		TimeWindowEnd:   187252}}
 routeParams := &routing.RouteParameters{
-    AlgorithmType:        routing.CVRP_TW_MD,
-    StoreRoute:           true,
-    Name:                 "Multiple Depot, Multiple Driver, Time Window",
-    RouteDate:            time.Now().Unix(),
-    RT:                   true,
-    RouteTime:            60 * 60 * 7,
-    RouteMaxDuration:     86400*3,
-    VehicleCapacity:      99,
-    VehicleMaxDistanceMI: 99999,
-    Optimize:             routing.Distance,
-    DistanceUnit:         routing.Miles,
-    DeviceType:           routing.Web,
-    TravelMode:           routing.Driving,
+	AlgorithmType:        routing.CVRP_TW_MD,
+	StoreRoute:           true,
+	Name:                 "Multiple Depot, Multiple Driver, Time Window",
+	RouteDate:            time.Now().Unix(),
+	RT:                   true,
+	RouteTime:            60 * 60 * 7,
+	RouteMaxDuration:     86400 * 3,
+	VehicleCapacity:      99,
+	VehicleMaxDistanceMI: 99999,
+	Optimize:             routing.Distance,
+	DistanceUnit:         routing.Miles,
+	DeviceType:           routing.Web,
+	TravelMode:           routing.Driving,
 }
 
 optParams := &routing.OptimizationParameters{
-    Addresses:  addresses,
-    Parameters: routeParams,
+	Addresses:  addresses,
+	Parameters: routeParams,
 }
 _, err := service.RunOptimization(optParams)
 ```
