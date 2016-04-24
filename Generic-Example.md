@@ -9,7 +9,7 @@ parameters := &struct{
 	Limit: 10,
 	Offset: 5,
 }
-response := &routing.DataObject[]{}
+response := &[]routing.DataObject{}
 err := client.Do(http.MethodGet, "/api.v4/route.php", parameters, response)
 if err != nil {
 	//handle errors
