@@ -128,6 +128,42 @@ if err != nil {
 }
 ```
 
+## Notes
+
+### Getting Address Notes
+In order to get address notes you have to acquire `route_id` and `address_id`. You can do that by calling `GetRoute()`
+
+```go
+query := &NoteQuery{
+	RouteID:   "route_id",
+	AddressID: "address_id",
+}
+notes, err := service.GetAddressNotes(query)
+if err != nil {
+	//handle errors
+	return
+}
+// do something with address notes
+```
+
+### Adding a Note to an Address
+In order to add a note to an address you have to acquire `route_id` and `address_id`. You can do that by calling `GetRoute()`
+
+```go
+query := &NoteQuery{
+	RouteID:      get.ID,
+	AddressID:    get.Addresses[0].RouteDestinationID.String(),
+	Latitude:     33.132675170898,
+	Longitude:    -83.244743347168,
+	ActivityType: DropOff,
+}
+addedNote, err = service.AddAddressNote(query, "Note Contents")
+if err != nil {
+	//handle errors
+	return
+}
+```
+
 ## Optimizations
 
 * An Optimization Problem is a collection of addresses that need to be visited. 
