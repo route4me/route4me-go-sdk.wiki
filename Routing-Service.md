@@ -160,6 +160,26 @@ if err != nil {
 }
 ```
 
+### Moving Destination to another route
+In order to move a destination between routes you have to acquire their ids.
+
+```go
+query := routing.DestinationMoveRequest {
+	ToRouteID: "route-id",
+	RouteDestinationID: "route-destination-id",
+	AfterDestinationID: "after-destination-id",
+}
+success, err := service.MoveDestinationToRoute(query)
+if err != nil {
+	// handle error
+	return
+}
+if !success {
+	// handle failed attempt
+	return
+}
+```
+
 ## Notes
 
 ### Getting Address Notes
