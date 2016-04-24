@@ -128,6 +128,38 @@ if err != nil {
 }
 ```
 
+### Adding destinations to a route
+In order to add destinations to a route You need to know its ids (`route-id`). You can fetch them by calling [`GetTeamRoutes()`](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service#getting-team-routes).
+```go
+addresses := []routing.Address{
+	//address to be added
+	routing.Address{
+		AddressString: "717 5th Ave New York, NY 10021",
+		Alias:         "Giorgio Armani",
+		Latitude:      40.7669692,
+		Longitude:     -73.9693864,
+		Time:          0,
+	},
+}
+do, err = service.AddRouteDestinations("route-id", addresses)
+if err != nil {
+	//handle errors
+	return
+}
+// do is DataObject
+```
+
+### Removing destinations from routes
+In order to remove a destination from a route you need to acquire route's `route-id` and destination's `route-destination-id` You can do that by calling `GetTeamRoutes()` and `GetRoute()` respectively.
+
+```go
+boolean, err := service.RemoveRouteDestination("route-id", "route-destination-id")
+if err != nil {
+	// handle error
+	return
+}
+```
+
 ## Notes
 
 ### Getting Address Notes
@@ -198,9 +230,9 @@ if err != nil {
 ### Updating optimization
 Updating optimization allows you to add addresses to the process. You have to acquire `problem_id` in order to update it. Setting `reoptimize` to true will reoptimize the whole optimization.
 ```go
-addresses := []Address{
+addresses := []routing.Address{
 	//address to be added
-	Address{
+	routing.Address{
 		AddressString: "717 5th Ave New York, NY 10021",
 		Alias:         "Giorgio Armani",
 		Latitude:      40.7669692,
