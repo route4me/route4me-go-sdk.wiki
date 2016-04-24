@@ -1,4 +1,6 @@
 ```go
+client := &route4me.NewClient("11111111111111111111111111111111")
+service := &routing.Service{Client: client}
 addresses := []*routing.Address{
 	&routing.Address{AddressString: "3634 W Market St, Fairlawn, OH 44333", //all possible originating locations are depots, should be marked as true
 		//stylistically we recommend all depots should be at the top of the destinations list
