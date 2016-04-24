@@ -40,4 +40,14 @@ if err != nil {
 }
 ```
 
+### Getting last location
+In order to get last location, you have to acquire `route-id`. [Learn how to do that](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service).
+```go
+dataObject, err := service.GetLastLocation("route-id")
+if err != nil {
+	//handle errors
+}
+//dataObject.TrackingHistory contains all tracking history
+```
+
 You can look at service's [test file](https://github.com/route4me/route4me-go-sdk/blob/master/tracking/tracking_test.go) for more implementation details.
