@@ -24,7 +24,7 @@ order := &orders.Order{
 	CachedLatitude: 48.335991,
 	CachedLongitude: 31.18287,
 }
-newOrder, err := service.Add(order]
+newOrder, err := service.Add(order)
 if err != nil {
 	//handle errors
 	return
