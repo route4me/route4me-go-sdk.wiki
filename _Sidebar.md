@@ -12,3 +12,4 @@
 * [Tracking](https://github.com/route4me/route4me-go-sdk/wiki/Tracking-Service)
 * [Users](https://github.com/route4me/route4me-go-sdk/wiki/Users-Service)
 * [Zones](https://github.com/route4me/route4me-go-sdk/wiki/Zones-Service)
+* [Orders](https://github.com/route4me/route4me-go-sdk/wiki/Orders-Service)
