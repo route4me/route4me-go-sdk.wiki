@@ -250,15 +250,14 @@ if err != nil {
 ### Deleting a single optimization
 **This currently is not implemented on the Route4Me side.**
 
-In order to get a single optimization you need to obtain the ID. You can do it by calling [GetOptimizations](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service/_edit#getting-optimizations)
+In order to delete a single optimization you need to obtain the ID. You can do it by calling [GetOptimizations](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service/_edit#getting-optimizations)
 
 ```go
-optimization, err = service.DeleteOptimization({optimizationId})
+err = service.DeleteOptimization({optimizationId})
 if err != nil {
 	//handler errors
 	return
 }
-//do something with optimization
 ```
 
 ### Updating optimization
