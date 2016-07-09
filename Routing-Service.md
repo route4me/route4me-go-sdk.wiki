@@ -247,6 +247,20 @@ if err != nil {
 //do something with optimization
 ```
 
+### Deleting a single optimization
+**This currently is not implemented on the Route4Me side.**
+
+In order to get a single optimization you need to obtain the ID. You can do it by calling [GetOptimizations](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service/_edit#getting-optimizations)
+
+```go
+optimization, err = service.DeleteOptimization({optimizationId})
+if err != nil {
+	//handler errors
+	return
+}
+//do something with optimization
+```
+
 ### Updating optimization
 Updating optimization allows you to add addresses to the process. You have to acquire `problem_id` in order to update it. Setting `reoptimize` to true will reoptimize the whole optimization.
 ```go
