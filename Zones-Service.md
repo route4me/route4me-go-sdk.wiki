@@ -66,9 +66,9 @@ if err != nil {
 To remove a specific zone you have to obtain its `zoneid` first.
 
 ```go
-success, err := service.Delete(&Query{ID: "zoneid"})
-if err != nil || !success {
-	//handle issues
+err := service.Delete(&Query{ID: "zoneid"})
+if err != nil {
+	//handle error
 	return
 }
 ```
