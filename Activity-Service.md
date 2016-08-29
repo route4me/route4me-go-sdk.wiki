@@ -303,6 +303,7 @@ if err != nil {
 	// handle error
 }
 // do something with activities, it's []Activity
+```
 
 ### Route deleted
 
@@ -351,5 +352,18 @@ if err != nil {
 }
 // do something with activities, it's []Activity
 ```
+
+### Send user message
+
+GET all messages send activities
+
+```go
+activities, err := service.Get(&activity.Query{Type: service.UserMessage})
+if err != nil {
+	// handle error
+}
+// do something with activities, it's []Activity
+```
+
 
 You can look at service's [test file](https://github.com/route4me/route4me-go-sdk/blob/master/activity/activity_test.go) for more implementation details.
