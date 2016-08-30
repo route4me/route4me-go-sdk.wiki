@@ -47,6 +47,22 @@ if err != nil {
 }
 //do something with updated address
 ```
+
+### Deleting address
+
+Remove a destination (an address) with specified **route_destination_id** from an optimization problem with specified **optimization_problem_id**.
+
+> Removing an optimization from an optimization problem is different from removing it from a route. The optimization problem is a container for all locations that are being optimized simultaneously When an address is removed from an optimization, the sub-routes get rebalanced as a result of the modification However, when an address is removed from a sub-route, that is the same as a manual override (i.e. order cancellation).
+
+```go
+deletedRouteDestinationID, err := service.DeleteAddress(optimizationProblemId,routeID)
+if err != nil {
+	//handle errors
+	return
+}
+//do something with deleted id
+```
+
 ## Routes
 
 * A Route is a collection of addresses usually sorted in the most optimal sequence
