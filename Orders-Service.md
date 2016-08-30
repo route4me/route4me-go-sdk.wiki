@@ -127,6 +127,7 @@ Update overrides the previous entry based on the aforementioned `orderid`.
 
 ```go
 order := //get order using Get, GetAll or constructing yourself.
+order.Field = "updated value"
 contact, err := service.Update(order)
 if err != nil {
 	t.Error(err)
