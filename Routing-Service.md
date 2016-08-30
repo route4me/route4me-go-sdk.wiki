@@ -81,16 +81,42 @@ if err != nil {
 }
 ```
 
-### Getting Team Routes
+### Getting Route
+
+In order to get a route you need its ID (`route-id`). Not specifying the ID field will result in an error being returned.
 
 ```go
-routes, err := service.GetTeamRoutes(&routing.RouteQuery{Limit: 10, Offset: 5})
+route, err = service.GetRoute(&routing.RouteQuery{ID: route-id})
+if err != nil {
+	//handle errors
+	return
+}
+```
+
+#### Get path points of the route
+
+```go
+routes, err := service.GetRoute(&routing.RouteQuery{ID: "routeID", PathOutput: routing.Points})
 if err != nil {
 	//handle errors
 	return
 }
 //do something with routes
 ```
+
+#### Get Route Directions 
+
+Edge by edge turn-by-turn directions. Note: For round-trip routes (parameters.rt = true), the return to the start address is returned as well.
+
+```go
+routes, err := service.GetRoute(&routing.RouteQuery{ID: "routeID", Directions: true})
+if err != nil {
+	//handle errors
+	return
+}
+//do something with routes
+```
+
 
 ### Getting Route ID from `Optimization Problem ID` (`problem-id`)
 
