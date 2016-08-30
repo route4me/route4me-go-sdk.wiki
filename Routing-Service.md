@@ -350,6 +350,8 @@ Members should be self-descriptive, they correspond to the route4me web UI.
 
 Once route parameters are set up we need to wrap it with addresses and execute the optimization.
 
+Specifying *ProblemID* in OptimizationParameters will create a route.
+
 ```go
 optParams := &routing.OptimizationParameters{
 	Addresses:  addresses,
