@@ -20,6 +20,8 @@ func main() {
 
 Territory shapes are specified [here](https://github.com/route4me/route4me-go-sdk/blob/master/zones/models.go#L22)
 
+#### **Circular**
+
 ```go
 zone := &zones.AvoidanceZone{
 	Name:  "Some zone",
@@ -35,6 +37,51 @@ if err != nil {
 	return
 }
 ```
+
+#### **Polygonal**
+
+```go
+zone := &zones.AvoidanceZone{
+	Name:  "Some zone",
+	Color: "beeeee", //hexadecimal color
+	Territory: Territory{
+		Type: zones.Polygonal, //Type of an area
+		Data: []string{"37.769752822786455,-77.67833251953125",
+			"37.75886716305343,-77.68974800109863",
+			"37.74763966054455,-77.6917221069336",
+			"37.74655084306813,-77.68863220214844",
+			"37.7502255383101,-77.68125076293945",
+			"37.74797991274437,-77.67498512268066",
+			"37.73327960206065,-77.6411678314209",
+			"37.74430510679532,-77.63172645568848",
+			"37.76641925847049,-77.66846199035645"},
+	},
+}
+newZone, err := service.Add(zone)
+if err != nil {
+	//handle errors
+	return
+}
+```
+
+#### **Rectangular**
+
+```go
+zone := &zones.AvoidanceZone{
+	Name:  "Some zone",
+	Color: "beeeee", //hexadecimal color
+	Territory: Territory{
+		Type: zones.Rectangular, //Type of an area
+		Data: []string{"43.51668853502909,-109.3798828125","46.98025235521883,-101.865234375"},
+	},
+}
+newZone, err := service.Add(zone)
+if err != nil {
+	//handle errors
+	return
+}
+```
+
 ### Getting zones
 
 By specifying `DeviceID` member in `Query` struct you can filter avoidance zone returned.
