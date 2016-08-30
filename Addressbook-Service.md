@@ -19,7 +19,7 @@ func main() {
 ### Getting contacts
 
 ```go
-query := &Query{
+query := &addressbook.Query{
 	Limit:  10, //How many contacts to return
 	Offset: 0, //The offset (how many to skip) of contacts.
 }
@@ -30,6 +30,40 @@ if err != nil {
 }
 //do something with contacts, it's []Contact
 //total represents the total number of contacts in your addressbook
+```
+
+### Get location 
+
+GET an address book location by containing specified text in any field.
+
+```go
+	query := &addressbook.Query{
+		Query:  "technology",
+		Offset: 0,
+		Limit:  20,
+	}
+	locations, total, err := service.Get(query)
+	if err != nil {
+		//handle errors
+		return
+	}
+	// do something with locations
+```
+
+### Get locations by ids
+
+GET locations from an address book by a specified list of locations IDs.
+
+```go
+	query := &addressbook.Query{
+		AddressID: "4623361,6281217" //comma separated
+	}
+	locations, total, err := service.Get(query) 
+	if err != nil {
+		//handle errors
+		return
+	}
+	// do something with locations
 ```
 
 ### Adding a contact
