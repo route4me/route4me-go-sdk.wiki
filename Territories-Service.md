@@ -10,7 +10,7 @@ import (
 
 func main() {
 	client := route4me.NewClient("your-api-key")
-	service := &zones.Service{Client: client}
+	service := &territories.Service{Client: client}
 }
 ```
 
