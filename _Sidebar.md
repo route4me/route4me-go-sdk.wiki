@@ -11,5 +11,5 @@
  * [Multiple Depot Multiple Driver With Time Windows \(24 Stops\)](https://github.com/route4me/route4me-go-sdk/wiki/Multiple-Depot,-Multiple-Driver-with-24-Stops,-Time-Window)
 * [Tracking](https://github.com/route4me/route4me-go-sdk/wiki/Tracking-Service)
 * [Users](https://github.com/route4me/route4me-go-sdk/wiki/Users-Service)
-* [Zones](https://github.com/route4me/route4me-go-sdk/wiki/Zones-Service)
+* [Territories](https://github.com/route4me/route4me-go-sdk/wiki/Territories-Service)
 * [Orders](https://github.com/route4me/route4me-go-sdk/wiki/Orders-Service)
