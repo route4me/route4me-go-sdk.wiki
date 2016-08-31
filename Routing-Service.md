@@ -158,6 +158,18 @@ if err != nil {
 }
 ```
 
+### Merging routes
+
+Accepts an array of valid route ID’s which exist in the Route4Me database and merges all the route destinations into a single new route. A new route ID is generated and it is a union of all the routes in the provided list of route IDs. The new route’s destinations are all in the sequence of the route ID’s that are being merged. The merged route has all the same metadata and account ownership information as the original routes, however route notes and visited status flags are not copied into the new route.
+
+```go
+err := service.MergeRoutes("route-id","route2-id")
+if err != nil {
+	//handle errors
+	return
+}
+```
+
 ### Adding destinations to a route
 In order to add destinations to a route You need to know its ids (`route-id`). You can fetch them by calling [`GetTeamRoutes()`](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service#getting-team-routes).
 ```go
