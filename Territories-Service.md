@@ -1,11 +1,11 @@
-Zones service let's you manage Avoidance Zones on your route4me account.
+Territories service let's you manage Territories and Avoidance Zones on your route4me account.
 
 ## Creating Service
 
 ```go
 import (
 	"github.com/route4me/route4me-go-sdk"
-	"github.com/route4me/route4me-go-sdk/zones"
+	"github.com/route4me/route4me-go-sdk/territories"
 )
 
 func main() {
@@ -23,11 +23,11 @@ Territory shapes are specified [here](https://github.com/route4me/route4me-go-sd
 #### **Circular**
 
 ```go
-zone := &zones.AvoidanceZone{
+zone := &territories.AvoidanceZone{
 	Name:  "Some zone",
 	Color: "beeeee", //hexadecimal color
-	Territory: zones.Territory{
-		Type: zones.Circle, //Type of an area
+	Territory: territories.Territory{
+		Type: territories.Circle, //Type of an area
 		Data: []string{"37.569752822786455,-77.47833251953125", "5000"},
 	},
 }
@@ -41,11 +41,11 @@ if err != nil {
 #### **Polygonal**
 
 ```go
-zone := &zones.AvoidanceZone{
+zone := &territories.AvoidanceZone{
 	Name:  "Some zone",
 	Color: "beeeee", //hexadecimal color
-	Territory: zones.Territory{
-		Type: zones.Polygonal, //Type of an area
+	Territory: territories.Territory{
+		Type: territories.Polygonal, //Type of an area
 		Data: []string{"37.769752822786455,-77.67833251953125",
 			"37.75886716305343,-77.68974800109863",
 			"37.74763966054455,-77.6917221069336",
@@ -67,11 +67,11 @@ if err != nil {
 #### **Rectangular**
 
 ```go
-zone := &zones.AvoidanceZone{
+zone := &territories.AvoidanceZone{
 	Name:  "Some zone",
 	Color: "beeeee", //hexadecimal color
-	Territory: zones.Territory{
-		Type: zones.Rectangular, //Type of an area
+	Territory: territories.Territory{
+		Type: territories.Rectangular, //Type of an area
 		Data: []string{"43.51668853502909,-109.3798828125","46.98025235521883,-101.865234375"},
 	},
 }
@@ -87,7 +87,7 @@ if err != nil {
 By specifying `DeviceID` member in `Query` struct you can filter avoidance zone returned.
 
 ```go
-zones, err := service.GetAll(&Query{})
+zones, err := service.GetAll(&territories.Query{})
 if err != nil {
 	//Handle error
 	return
@@ -100,7 +100,7 @@ if err != nil {
 To get a specific zone you have to obtain its `zoneid` first.
 
 ```go
-zone, err := service.Get(&Query{ID: "zoneid"})
+zone, err := service.Get(&territories.Query{ID: "zoneid"})
 if err != nil {
 	//handle error
 	return
@@ -113,7 +113,7 @@ if err != nil {
 To remove a specific zone you have to obtain its `zoneid` first.
 
 ```go
-err := service.Delete(&Query{ID: "zoneid"})
+err := service.Delete(&territories.Query{ID: "zoneid"})
 if err != nil {
 	//handle error
 	return
@@ -134,4 +134,4 @@ if err != nil {
 }
 ```
 
-You can look at service's [test file](https://github.com/route4me/route4me-go-sdk/blob/master/zones/zones_test.go) for more implementation details.
+You can look at service's [test file](https://github.com/route4me/route4me-go-sdk/blob/master/territories/territories_test.go) for more implementation details.
