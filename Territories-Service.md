@@ -26,7 +26,7 @@ Territory shapes are specified [here](https://github.com/route4me/route4me-go-sd
 zone := &territories.AvoidanceZone{
 	Name:  "Some zone",
 	Color: "beeeee", //hexadecimal color
-	Territory: territories.Territory{
+	Territory: territories.TerritoryShape{
 		Type: territories.Circle, //Type of an area
 		Data: []string{"37.569752822786455,-77.47833251953125", "5000"},
 	},
@@ -44,7 +44,7 @@ if err != nil {
 zone := &territories.AvoidanceZone{
 	Name:  "Some zone",
 	Color: "beeeee", //hexadecimal color
-	Territory: territories.Territory{
+	Territory: territories.TerritoryShape{
 		Type: territories.Polygonal, //Type of an area
 		Data: []string{"37.769752822786455,-77.67833251953125",
 			"37.75886716305343,-77.68974800109863",
@@ -70,7 +70,7 @@ if err != nil {
 zone := &territories.AvoidanceZone{
 	Name:  "Some zone",
 	Color: "beeeee", //hexadecimal color
-	Territory: territories.Territory{
+	Territory: territories.TerritoryShape{
 		Type: territories.Rectangular, //Type of an area
 		Data: []string{"43.51668853502909,-109.3798828125","46.98025235521883,-101.865234375"},
 	},
