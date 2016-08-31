@@ -14,11 +14,11 @@ func main() {
 }
 ```
 
-## Endpoints
+## Avoidance Zone Endpoints
 
 ### Adding zone
 
-Territory shapes are specified [here](https://github.com/route4me/route4me-go-sdk/blob/master/zones/models.go#L22)
+Territory shapes are specified [here](https://github.com/route4me/route4me-go-sdk/blob/master/territories/models.go#L22)
 
 #### **Circular**
 
@@ -134,4 +134,125 @@ if err != nil {
 }
 ```
 
+## Territories Endpoints
+
+### Adding territory
+
+Territory shapes are specified [here](https://github.com/route4me/route4me-go-sdk/blob/master/territories/models.go#L22)
+
+#### **Circular**
+
+```go
+territory := &territories.Territory{
+	Name:  "Some territory",
+	Color: "beeeee", //hexadecimal color
+	Territory: territories.TerritoryShape{
+		Type: territories.Circle, //Type of an area
+		Data: []string{"37.569752822786455,-77.47833251953125", "5000"},
+	},
+}
+newTerritory, err := service.AddTerritory(zone)
+if err != nil {
+	//handle errors
+	return
+}
+```
+
+#### **Polygonal**
+
+```go
+territory := &territories.Territory{
+	Name:  "Some territory",
+	Color: "beeeee", //hexadecimal color
+	Territory: territories.TerritoryShape{
+		Type: territories.Polygonal, //Type of an area
+		Data: []string{"37.769752822786455,-77.67833251953125",
+			"37.75886716305343,-77.68974800109863",
+			"37.74763966054455,-77.6917221069336",
+			"37.74655084306813,-77.68863220214844",
+			"37.7502255383101,-77.68125076293945",
+			"37.74797991274437,-77.67498512268066",
+			"37.73327960206065,-77.6411678314209",
+			"37.74430510679532,-77.63172645568848",
+			"37.76641925847049,-77.66846199035645"},
+	},
+}
+newTerritory, err := service.AddTerritory(territory)
+if err != nil {
+	//handle errors
+	return
+}
+```
+
+#### **Rectangular**
+
+```go
+territory := &territories.Territory{
+	Name:  "Some zone",
+	Color: "beeeee", //hexadecimal color
+	Territory: territories.TerritoryShape{
+		Type: territories.Rectangular, //Type of an area
+		Data: []string{"43.51668853502909,-109.3798828125","46.98025235521883,-101.865234375"},
+	},
+}
+newTerritory, err := service.AddTerritory(territory)
+if err != nil {
+	//handle errors
+	return
+}
+```
+
+### Getting territories
+
+By specifying `DeviceID` member in `Query` struct you can filter territories returned.
+
+```go
+territories, err := service.GetTerritories(&territories.Query{})
+if err != nil {
+	//Handle error
+	return
+}
+//do something with territories, it's a []Territory
+```
+
+### Getting a territory
+
+To get a specific territory you have to obtain its `territory id` first.
+
+```go
+territory, err := service.GetTerritory(&territories.Query{ID: "territory id"})
+if err != nil {
+	//handle error
+	return
+}
+//do something with the territory
+```
+
+### Deleting territory
+
+To remove a specific territory you have to obtain its `territory id` first.
+
+```go
+err := service.DeleteTerritory(&territories.Query{ID: "territory id"})
+if err != nil {
+	//handle error
+	return
+}
+```
+
+### Updating territory
+
+To update a specific territory you have to obtain its `territory id` first.
+Update overrides the previous entry based on the aforementioned `territory id`.
+
+```go
+territory := //get zone using Get, GetAll or constructing yourself.
+contact, err := service.UpdateTerritory(territory)
+if err != nil {
+	t.Error(err)
+	return
+}
+```
+
 You can look at service's [test file](https://github.com/route4me/route4me-go-sdk/blob/master/territories/territories_test.go) for more implementation details.
+
