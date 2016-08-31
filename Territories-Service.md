@@ -31,7 +31,7 @@ zone := &territories.AvoidanceZone{
 		Data: []string{"37.569752822786455,-77.47833251953125", "5000"},
 	},
 }
-newZone, err := service.Add(zone)
+newZone, err := service.AddAvoidanceZone(zone)
 if err != nil {
 	//handle errors
 	return
@@ -57,7 +57,7 @@ zone := &territories.AvoidanceZone{
 			"37.76641925847049,-77.66846199035645"},
 	},
 }
-newZone, err := service.Add(zone)
+newZone, err := service.AddAvoidanceZone(zone)
 if err != nil {
 	//handle errors
 	return
@@ -75,7 +75,7 @@ zone := &territories.AvoidanceZone{
 		Data: []string{"43.51668853502909,-109.3798828125","46.98025235521883,-101.865234375"},
 	},
 }
-newZone, err := service.Add(zone)
+newZone, err := service.AddAvoidanceZone(zone)
 if err != nil {
 	//handle errors
 	return
@@ -87,7 +87,7 @@ if err != nil {
 By specifying `DeviceID` member in `Query` struct you can filter avoidance zone returned.
 
 ```go
-zones, err := service.GetAll(&territories.Query{})
+zones, err := service.GetAvoidanceZones(&territories.Query{})
 if err != nil {
 	//Handle error
 	return
@@ -100,7 +100,7 @@ if err != nil {
 To get a specific zone you have to obtain its `zoneid` first.
 
 ```go
-zone, err := service.Get(&territories.Query{ID: "zoneid"})
+zone, err := service.GetAvoidanceZone(&territories.Query{ID: "zoneid"})
 if err != nil {
 	//handle error
 	return
@@ -113,7 +113,7 @@ if err != nil {
 To remove a specific zone you have to obtain its `zoneid` first.
 
 ```go
-err := service.Delete(&territories.Query{ID: "zoneid"})
+err := service.DeleteAvoidanceZone(&territories.Query{ID: "zoneid"})
 if err != nil {
 	//handle error
 	return
@@ -127,7 +127,7 @@ Update overrides the previous entry based on the aforementioned `zoneid`.
 
 ```go
 zone := //get zone using Get, GetAll or constructing yourself.
-contact, err := service.Update(zone)
+contact, err := service.UpdateAvoidanceZone(zone)
 if err != nil {
 	t.Error(err)
 	return
