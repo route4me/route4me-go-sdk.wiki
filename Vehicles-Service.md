@@ -24,5 +24,5 @@ vehicles, err := service.GetVehicles()
 if err != nil {
 	t.Error(err)
 }
-//do something with activities, it's []Vehicle
+//do something with vehicles, it's []Vehicle
 ```
