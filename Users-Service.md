@@ -18,12 +18,12 @@ func main() {
 
 ### Getting users
 ```go
-users, err := service.GetUsers()
+users, err := service.GetSubusers()
 if err != nil {
 	// could not fetch users
 	return
 }
-//do something with users, it's []User
+//do something with users, it's []*Member
 ```
 
 ### Validating Session
@@ -63,23 +63,39 @@ if !session.Status {
 Registration of a new account.
 
 ```go
-details := &AccountDetails {
-	Plan: "enterprise",
-	FirstName: "John",
-	Password1: "pwd1",
-	//...
-}
-plan, err := service.Register(details)
+account, err := service.Register(&MemberBase{
+	FirstName:            "John",
+	LastName:             "Example",
+	Email:                "newdispatcher+something@gmail.com",
+	Type:                 SubAccountDispatcher,
+	Password:             "123",
+	HideRouteAddresses:   true,
+	HideVisitedAddresses: true,
+})
 if err != nil {
-	// registration unsuccessful, known error
-	return
+	//error occured
 }
-if !plan.Status {
-	// registration failed, unknown error
-	return
-}
-// do something with plan
+//do something with member/account
 ```
 
+### Edit an account
+
+
+```go
+//fetch users to edit later
+users, err := service.GetSubusers()
+if err != nil {
+	//could not get users
+}
+//get the last one
+user := users[len(users)-1]
+//change the phone number
+user.Phone = "123452"
+//call "edit"
+member, err := service.Edit(user)
+if err != nil {
+	//editing failed
+}
+```
 
 You can look at service's [test file](https://github.com/route4me/route4me-go-sdk/blob/master/users/users_test.go) for more implementation details.
