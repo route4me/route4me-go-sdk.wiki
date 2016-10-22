@@ -19,15 +19,24 @@ func main() {
 ### Adding an order
 
 ```go
-order := &orders.Order{
-	Address1: "Some address",
-	CachedLatitude: 48.335991,
-	CachedLongitude: 31.18287,
-}
-newOrder, err := service.Add(order)
-if err != nil {
-	//handle errors
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/orders"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &orders.Service{Client: client}
+	order := &orders.Order{
+		Address1: "Some address",
+		CachedLatitude: 48.335991,
+		CachedLongitude: 31.18287,
+	}
+	newOrder, err := service.Add(order)
+	if err != nil {
+		//handle errors
+		return
+	}
 }
 ```
 
@@ -44,12 +53,21 @@ To add an order to optimization you have to first [get the route](https://github
 By specifying `DeviceID` member in `Query` struct you can filter orders returned.
 
 ```go
-orders, err := service.GetAll(&Query{})
-if err != nil {
-	//Handle error
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/orders"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &orders.Service{Client: client}
+	orders, err := service.GetAll(&Query{})
+	if err != nil {
+		//Handle error
+		return
+	}
+	//do something with orders, it's a []Order
 }
-//do something with orders, it's a []Order
 ```
 
 ### Getting an order by ID
@@ -57,55 +75,100 @@ if err != nil {
 To get a specific order you have to obtain its `orderid` first.
 
 ```go
-order, err := service.Get(&Query{ID: orderid})
-if err != nil {
-	//handle error
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/orders"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &orders.Service{Client: client}
+	order, err := service.Get(&Query{ID: orderid})
+	if err != nil {
+		//handle error
+		return
+	}
+	//do something with the order
 }
-//do something with the order
 ```
 
 ### Getting orders by date created
 
 ```go
-orders, err := service.GetAll(&Query{DateInserted:"sdate=2016-06-10"}) //DD-MM-YYYY
-if err != nil {
-	//handle error
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/orders"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &orders.Service{Client: client}
+	orders, err := service.GetAll(&Query{DateInserted:"sdate=2016-06-10"}) //DD-MM-YYYY
+	if err != nil {
+		//handle error
+		return
+	}
+	//do something with the orders it's []Order
 }
-//do something with the orders it's []Order
 ```
 
 ### Getting an order by date scheduled
 
 ```go
-orders, err := service.GetAll(&Query{DateScheduled:"sdate=2016-06-10"}) //DD-MM-YYYY
-if err != nil {
-	//handle error
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/orders"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &orders.Service{Client: client}
+	orders, err := service.GetAll(&Query{DateScheduled:"sdate=2016-06-10"}) //DD-MM-YYYY
+	if err != nil {
+		//handle error
+		return
+	}
+	//do something with the orders it's []Order
 }
-//do something with the orders it's []Order
 ```
 
 ### Getting an order by custom fields
 
 ```go
-orders, err := service.GetAll(&Query{Fields:"order_id,member_id"}) 
-if err != nil {
-	//handle error
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/orders"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &orders.Service{Client: client}
+	orders, err := service.GetAll(&Query{Fields:"order_id,member_id"}) 
+	if err != nil {
+		//handle error
+		return
+	}
+	//do something with the orders it's []Order
 }
-//do something with the orders it's []Order
 ```
 
 ### Getting an order by query
 
 ```go
-orders, err := service.GetAll(&Query{Query:"Address here"}) 
-	//handle error
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/orders"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &orders.Service{Client: client}
+	orders, err := service.GetAll(&Query{Query:"Address here"}) 
+		//handle error
+		return
+	}
+	//do something with the orders it's []Order
 }
-//do something with the orders it's []Order
 ```
 
 ### Deleting orders
@@ -113,10 +176,19 @@ orders, err := service.GetAll(&Query{Query:"Address here"})
 To remove a specific order you have to obtain its `orderid` first.
 
 ```go
-success, err := service.Delete([]uint64{orderid})
-if err != nil || !success {
-	//handle issues
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/orders"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &orders.Service{Client: client}
+	success, err := service.Delete([]uint64{orderid})
+	if err != nil || !success {
+		//handle issues
+		return
+	}
 }
 ```
 
@@ -126,12 +198,21 @@ To update a specific order you have to obtain its `orderid` first.
 Update overrides the previous entry based on the aforementioned `orderid`.
 
 ```go
-order := //get order using Get, GetAll or constructing yourself.
-order.Field = "updated value"
-contact, err := service.Update(order)
-if err != nil {
-	t.Error(err)
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/orders"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &orders.Service{Client: client}
+	order := //get order using Get, GetAll or constructing yourself.
+	order.Field = "updated value"
+	contact, err := service.Update(order)
+	if err != nil {
+		t.Error(err)
+		return
+	}
 }
 ```
 
