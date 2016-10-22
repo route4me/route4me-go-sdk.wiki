@@ -26,6 +26,16 @@ if err != nil {
 //do something with users, it's []*Member
 ```
 
+### Get User by ID
+```go
+users, err := service.GetUserByID(id)
+if err != nil {
+	// could not fetch a user
+	return
+}
+//do something with the user, it's *Member
+```
+
 ### Validating Session
 
 Check if session is valid.
