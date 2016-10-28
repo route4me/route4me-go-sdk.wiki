@@ -23,62 +23,89 @@ Territory shapes are specified [here](https://github.com/route4me/route4me-go-sd
 #### **Circular**
 
 ```go
-zone := &territories.AvoidanceZone{
-	Name:  "Some zone",
-	Color: "beeeee", //hexadecimal color
-	Territory: territories.TerritoryShape{
-		Type: territories.Circle, //Type of an area
-		Data: []string{"37.569752822786455,-77.47833251953125", "5000"},
-	},
-}
-newZone, err := service.AddAvoidanceZone(zone)
-if err != nil {
-	//handle errors
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/territories"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &territories.Service{Client: client}
+	zone := &territories.AvoidanceZone{
+		Name:  "Some zone",
+		Color: "beeeee", //hexadecimal color
+		Territory: territories.TerritoryShape{
+			Type: territories.Circle, //Type of an area
+			Data: []string{"37.569752822786455,-77.47833251953125", "5000"},
+		},
+	}
+	newZone, err := service.AddAvoidanceZone(zone)
+	if err != nil {
+		//handle errors
+		return
+	}
 }
 ```
 
 #### **Polygonal**
 
 ```go
-zone := &territories.AvoidanceZone{
-	Name:  "Some zone",
-	Color: "beeeee", //hexadecimal color
-	Territory: territories.TerritoryShape{
-		Type: territories.Polygonal, //Type of an area
-		Data: []string{"37.769752822786455,-77.67833251953125",
-			"37.75886716305343,-77.68974800109863",
-			"37.74763966054455,-77.6917221069336",
-			"37.74655084306813,-77.68863220214844",
-			"37.7502255383101,-77.68125076293945",
-			"37.74797991274437,-77.67498512268066",
-			"37.73327960206065,-77.6411678314209",
-			"37.74430510679532,-77.63172645568848",
-			"37.76641925847049,-77.66846199035645"},
-	},
-}
-newZone, err := service.AddAvoidanceZone(zone)
-if err != nil {
-	//handle errors
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/territories"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &territories.Service{Client: client}
+	zone := &territories.AvoidanceZone{
+		Name:  "Some zone",
+		Color: "beeeee", //hexadecimal color
+		Territory: territories.TerritoryShape{
+			Type: territories.Polygonal, //Type of an area
+			Data: []string{"37.769752822786455,-77.67833251953125",
+				"37.75886716305343,-77.68974800109863",
+				"37.74763966054455,-77.6917221069336",
+				"37.74655084306813,-77.68863220214844",
+				"37.7502255383101,-77.68125076293945",
+				"37.74797991274437,-77.67498512268066",
+				"37.73327960206065,-77.6411678314209",
+				"37.74430510679532,-77.63172645568848",
+				"37.76641925847049,-77.66846199035645"},
+		},
+	}
+	newZone, err := service.AddAvoidanceZone(zone)
+	if err != nil {
+		//handle errors
+		return
+	}
 }
 ```
 
 #### **Rectangular**
 
 ```go
-zone := &territories.AvoidanceZone{
-	Name:  "Some zone",
-	Color: "beeeee", //hexadecimal color
-	Territory: territories.TerritoryShape{
-		Type: territories.Rectangular, //Type of an area
-		Data: []string{"43.51668853502909,-109.3798828125","46.98025235521883,-101.865234375"},
-	},
-}
-newZone, err := service.AddAvoidanceZone(zone)
-if err != nil {
-	//handle errors
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/territories"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &territories.Service{Client: client}
+	zone := &territories.AvoidanceZone{
+		Name:  "Some zone",
+		Color: "beeeee", //hexadecimal color
+		Territory: territories.TerritoryShape{
+			Type: territories.Rectangular, //Type of an area
+			Data: []string{"43.51668853502909,-109.3798828125","46.98025235521883,-101.865234375"},
+		},
+	}
+	newZone, err := service.AddAvoidanceZone(zone)
+	if err != nil {
+		//handle errors
+		return
+	}
 }
 ```
 
@@ -87,12 +114,21 @@ if err != nil {
 By specifying `DeviceID` member in `Query` struct you can filter avoidance zone returned.
 
 ```go
-zones, err := service.GetAvoidanceZones(&territories.Query{})
-if err != nil {
-	//Handle error
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/territories"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &territories.Service{Client: client}
+	zones, err := service.GetAvoidanceZones(&territories.Query{})
+	if err != nil {
+		//Handle error
+		return
+	}
+	//do something with zones, it's a []AvoidanceZone
 }
-//do something with zones, it's a []AvoidanceZone
 ```
 
 ### Getting zone
@@ -100,12 +136,21 @@ if err != nil {
 To get a specific zone you have to obtain its `zoneid` first.
 
 ```go
-zone, err := service.GetAvoidanceZone(&territories.Query{ID: "zoneid"})
-if err != nil {
-	//handle error
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/territories"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &territories.Service{Client: client}
+	zone, err := service.GetAvoidanceZone(&territories.Query{ID: "zoneid"})
+	if err != nil {
+		//handle error
+		return
+	}
+	//do something with the zone
 }
-//do something with the zone
 ```
 
 ### Deleting zone
@@ -113,10 +158,19 @@ if err != nil {
 To remove a specific zone you have to obtain its `zoneid` first.
 
 ```go
-err := service.DeleteAvoidanceZone(&territories.Query{ID: "zoneid"})
-if err != nil {
-	//handle error
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/territories"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &territories.Service{Client: client}
+	err := service.DeleteAvoidanceZone(&territories.Query{ID: "zoneid"})
+	if err != nil {
+		//handle error
+		return
+	}
 }
 ```
 
@@ -126,11 +180,20 @@ To update a specific zone you have to obtain its `zoneid` first.
 Update overrides the previous entry based on the aforementioned `zoneid`.
 
 ```go
-zone := //get zone using Get, GetAll or constructing yourself.
-contact, err := service.UpdateAvoidanceZone(zone)
-if err != nil {
-	t.Error(err)
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/territories"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &territories.Service{Client: client}
+	zone := //get zone using Get, GetAll or constructing yourself.
+	contact, err := service.UpdateAvoidanceZone(zone)
+	if err != nil {
+		t.Error(err)
+		return
+	}
 }
 ```
 
@@ -143,62 +206,89 @@ Territory shapes are specified [here](https://github.com/route4me/route4me-go-sd
 #### **Circular**
 
 ```go
-territory := &territories.Territory{
-	Name:  "Some territory",
-	Color: "beeeee", //hexadecimal color
-	Territory: territories.TerritoryShape{
-		Type: territories.Circle, //Type of an area
-		Data: []string{"37.569752822786455,-77.47833251953125", "5000"},
-	},
-}
-newTerritory, err := service.AddTerritory(zone)
-if err != nil {
-	//handle errors
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/territories"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &territories.Service{Client: client}
+	territory := &territories.Territory{
+		Name:  "Some territory",
+		Color: "beeeee", //hexadecimal color
+		Territory: territories.TerritoryShape{
+			Type: territories.Circle, //Type of an area
+			Data: []string{"37.569752822786455,-77.47833251953125", "5000"},
+		},
+	}
+	newTerritory, err := service.AddTerritory(zone)
+	if err != nil {
+		//handle errors
+		return
+	}
 }
 ```
 
 #### **Polygonal**
 
 ```go
-territory := &territories.Territory{
-	Name:  "Some territory",
-	Color: "beeeee", //hexadecimal color
-	Territory: territories.TerritoryShape{
-		Type: territories.Polygonal, //Type of an area
-		Data: []string{"37.769752822786455,-77.67833251953125",
-			"37.75886716305343,-77.68974800109863",
-			"37.74763966054455,-77.6917221069336",
-			"37.74655084306813,-77.68863220214844",
-			"37.7502255383101,-77.68125076293945",
-			"37.74797991274437,-77.67498512268066",
-			"37.73327960206065,-77.6411678314209",
-			"37.74430510679532,-77.63172645568848",
-			"37.76641925847049,-77.66846199035645"},
-	},
-}
-newTerritory, err := service.AddTerritory(territory)
-if err != nil {
-	//handle errors
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/territories"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &territories.Service{Client: client}
+	territory := &territories.Territory{
+		Name:  "Some territory",
+		Color: "beeeee", //hexadecimal color
+		Territory: territories.TerritoryShape{
+			Type: territories.Polygonal, //Type of an area
+			Data: []string{"37.769752822786455,-77.67833251953125",
+				"37.75886716305343,-77.68974800109863",
+				"37.74763966054455,-77.6917221069336",
+				"37.74655084306813,-77.68863220214844",
+				"37.7502255383101,-77.68125076293945",
+				"37.74797991274437,-77.67498512268066",
+				"37.73327960206065,-77.6411678314209",
+				"37.74430510679532,-77.63172645568848",
+				"37.76641925847049,-77.66846199035645"},
+		},
+	}
+	newTerritory, err := service.AddTerritory(territory)
+	if err != nil {
+		//handle errors
+		return
+	}
 }
 ```
 
 #### **Rectangular**
 
 ```go
-territory := &territories.Territory{
-	Name:  "Some zone",
-	Color: "beeeee", //hexadecimal color
-	Territory: territories.TerritoryShape{
-		Type: territories.Rectangular, //Type of an area
-		Data: []string{"43.51668853502909,-109.3798828125","46.98025235521883,-101.865234375"},
-	},
-}
-newTerritory, err := service.AddTerritory(territory)
-if err != nil {
-	//handle errors
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/territories"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &territories.Service{Client: client}
+	territory := &territories.Territory{
+		Name:  "Some zone",
+		Color: "beeeee", //hexadecimal color
+		Territory: territories.TerritoryShape{
+			Type: territories.Rectangular, //Type of an area
+			Data: []string{"43.51668853502909,-109.3798828125","46.98025235521883,-101.865234375"},
+		},
+	}
+	newTerritory, err := service.AddTerritory(territory)
+	if err != nil {
+		//handle errors
+		return
+	}
 }
 ```
 
@@ -207,12 +297,21 @@ if err != nil {
 By specifying `DeviceID` member in `Query` struct you can filter territories returned.
 
 ```go
-territories, err := service.GetTerritories(&territories.Query{})
-if err != nil {
-	//Handle error
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/territories"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &territories.Service{Client: client}
+	territories, err := service.GetTerritories(&territories.Query{})
+	if err != nil {
+		//Handle error
+		return
+	}
+	//do something with territories, it's a []Territory
 }
-//do something with territories, it's a []Territory
 ```
 
 ### Getting a territory
@@ -220,12 +319,21 @@ if err != nil {
 To get a specific territory you have to obtain its `territory id` first.
 
 ```go
-territory, err := service.GetTerritory(&territories.Query{ID: "territory id"})
-if err != nil {
-	//handle error
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/territories"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &territories.Service{Client: client}
+	territory, err := service.GetTerritory(&territories.Query{ID: "territory id"})
+	if err != nil {
+		//handle error
+		return
+	}
+	//do something with the territory
 }
-//do something with the territory
 ```
 
 ### Deleting territory
@@ -233,10 +341,19 @@ if err != nil {
 To remove a specific territory you have to obtain its `territory id` first.
 
 ```go
-err := service.DeleteTerritory(&territories.Query{ID: "territory id"})
-if err != nil {
-	//handle error
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/territories"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &territories.Service{Client: client}
+	err := service.DeleteTerritory(&territories.Query{ID: "territory id"})
+	if err != nil {
+		//handle error
+		return
+	}
 }
 ```
 
@@ -246,11 +363,20 @@ To update a specific territory you have to obtain its `territory id` first.
 Update overrides the previous entry based on the aforementioned `territory id`.
 
 ```go
-territory := //get zone using Get, GetAll or constructing yourself.
-contact, err := service.UpdateTerritory(territory)
-if err != nil {
-	t.Error(err)
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/territories"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &territories.Service{Client: client}
+	territory := //get zone using Get, GetAll or constructing yourself.
+	contact, err := service.UpdateTerritory(territory)
+	if err != nil {
+		t.Error(err)
+		return
+	}
 }
 ```
 

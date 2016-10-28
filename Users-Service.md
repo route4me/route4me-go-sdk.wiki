@@ -18,22 +18,40 @@ func main() {
 
 ### Getting users
 ```go
-users, err := service.GetSubusers()
-if err != nil {
-	// could not fetch users
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/users"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &users.Service{Client: client}
+	users, err := service.GetSubusers()
+	if err != nil {
+		// could not fetch users
+		return
+	}
+	//do something with users, it's []*Member
 }
-//do something with users, it's []*Member
 ```
 
 ### Get User by ID
 ```go
-users, err := service.GetUserByID(id)
-if err != nil {
-	// could not fetch a user
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/users"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &users.Service{Client: client}
+	users, err := service.GetUserByID(id)
+	if err != nil {
+		// could not fetch a user
+		return
+	}
+	//do something with the user, it's *Member
 }
-//do something with the user, it's *Member
 ```
 
 ### Validating Session
@@ -41,70 +59,106 @@ if err != nil {
 Check if session is valid.
 
 ```go
-success, err := service.ValidateSession("GUID",memberID)
-if err != nil {
-	// session invalid, error making request
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/users"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &users.Service{Client: client}
+	success, err := service.ValidateSession("GUID",memberID)
+	if err != nil {
+		// session invalid, error making request
+		return
+	}
+	if !success {
+		// session invalid
+		return
+	}
+	// session valid
 }
-if !success {
-	// session invalid
-	return
-}
-// session valid
 ```
 
 ### Authenticating
 Authentication of a user with an email and password.
 
 ```go
-session, err := service.Authenticate("email","password")
-if err != nil {
-	// auth unsuccessful
-	return
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/users"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &users.Service{Client: client}
+	session, err := service.Authenticate("email","password")
+	if err != nil {
+		// auth unsuccessful
+		return
+	}
+	if !session.Status {
+		// session invalid
+		return
+	}
+	//session valid
 }
-if !session.Status {
-	// session invalid
-	return
-}
-//session valid
 ```
 
 ### Register an account
 Registration of a new account.
 
 ```go
-account, err := service.Register(&MemberBase{
-	FirstName:            "John",
-	LastName:             "Example",
-	Email:                "newdispatcher+something@gmail.com",
-	Type:                 SubAccountDispatcher,
-	Password:             "123",
-	HideRouteAddresses:   true,
-	HideVisitedAddresses: true,
-})
-if err != nil {
-	//error occured
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/users"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &users.Service{Client: client}
+	account, err := service.Register(&MemberBase{
+		FirstName:            "John",
+		LastName:             "Example",
+		Email:                "newdispatcher+something@gmail.com",
+		Type:                 SubAccountDispatcher,
+		Password:             "123",
+		HideRouteAddresses:   true,
+		HideVisitedAddresses: true,
+	})
+	if err != nil {
+		//error occured
+	}
+	//do something with member/account
 }
-//do something with member/account
 ```
 
 ### Edit an account
 
 
 ```go
-//fetch users to edit later
-users, err := service.GetSubusers()
-if err != nil {
-	//could not get users
-}
-//get the last one
-user := users[len(users)-1]
-//change the phone number
-user.Phone = "123452"
-//call "edit"
-member, err := service.Edit(user)
-if err != nil {
-	//editing failed
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/users"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &users.Service{Client: client}
+	//fetch users to edit later
+	users, err := service.GetSubusers()
+	if err != nil {
+		//could not get users
+	}
+	//get the last one
+	user := users[len(users)-1]
+	//change the phone number
+	user.Phone = "123452"
+	//call "edit"
+	member, err := service.Edit(user)
+	if err != nil {
+		//editing failed
+	}
 }
 ```
 
