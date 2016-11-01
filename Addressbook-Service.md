@@ -41,6 +41,8 @@ func main() {
 }
 ```
 
+
+
 ### Get location 
 
 GET an address book location by containing specified text in any field.
@@ -65,6 +67,34 @@ func main() {
 		return
 	}
 	// do something with locations
+}
+```
+
+#### Display locations included in the routes.
+
+```go
+package test
+
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/addressbook"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &addressbook.Service{Client: client}
+	query := &addressbook.Query{
+		Limit:  10, //How many contacts to return
+		Offset: 0,  //The offset (how many to skip) of contacts.
+		Display: "routed", //include locations in routes
+	}
+	contacts, total, err := service.Get(query)
+	if err != nil {
+		//handle errors
+		return
+	}
+	//do something with contacts, it's []Contact
+	//total represents the total number of contacts in your addressbook
 }
 ```
 
