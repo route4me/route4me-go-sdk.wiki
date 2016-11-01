@@ -40,6 +40,35 @@ func main() {
 }
 ```
 
+### Adding an order to a route
+
+Insert an existing order into an existing route.
+
+```go
+package test
+
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/orders"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &orders.Service{Client: client}
+	order := &orders.Order{
+		Address1:        "Some address",
+		CachedLatitude:  48.335991,
+		CachedLongitude: 31.18287,
+		RouteID:         "CEAA81617489EC7F8972372F6248946D",
+	}
+	newOrder, err := service.Add(order)
+	if err != nil {
+		//handle errors
+		return
+	}
+}
+```
+
 ### Adding an order to the optimization's address
 
 To add an order to optimization you have to first [get the optimization](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service#getting-optimizations) and specify the OrderID parameter for the address in the received optimization. And execute [UpdateOptimization afterwards](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service#updating-optimization).
