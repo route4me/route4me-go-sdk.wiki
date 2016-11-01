@@ -616,5 +616,28 @@ func main() {
 }
 ```
 
+### Get Team Activities on a Route
+
+The example refers to the process of getting all recorded activities associated not only with a specific Route4Me account, but also with other users of a member’s team.
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/activity"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &activity.Service{Client: client}
+	activities, err := service.Get(&activity.Query{
+		Team:    true,
+		RouteID: "06B655F27E0D6A74BD37F6F9758E4D2E",
+	})
+	if err != nil {
+		// handle error
+	}
+	// do something with activities, it's []Activity
+}
+```
 
 You can look at service's [test file](https://github.com/route4me/route4me-go-sdk/blob/master/activity/activity_test.go) for more implementation details.
