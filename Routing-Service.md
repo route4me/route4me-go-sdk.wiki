@@ -66,6 +66,54 @@ func main() {
 }
 ```
 
+#### Marking address as detected and visited
+
+The example refers to the process of marking an address as Detected as Visited.
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/routing"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &routing.Service{Client: client}
+	var address *routing.Address //fetch address
+	address.IsVisited = true
+	updated, err := service.UpdateAddress(address)
+	if err != nil {
+		//handle errors
+		return
+	}
+	//do something with updated address
+}
+```
+
+#### Marking address as detected and departed
+
+The example refers to the process of marking an address as Detected as Departed.
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/routing"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &routing.Service{Client: client}
+	var address *routing.Address //fetch address
+	address.IsDeparted = true
+	updated, err := service.UpdateAddress(address)
+	if err != nil {
+		//handle errors
+		return
+	}
+	//do something with updated address
+}
+```
+
 ### Deleting address
 
 Remove a destination (an address) with specified **route_destination_id** from an optimization problem with specified **optimization_problem_id**.
