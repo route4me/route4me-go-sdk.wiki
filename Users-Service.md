@@ -162,4 +162,37 @@ func main() {
 }
 ```
 
+### Deleting an account
+
+Remove an existing user from a member's account.
+
+```go
+package test
+
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/users"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &users.Service{Client: client}
+
+	users, err := service.GetSubusers()
+	if err != nil {
+		//could not get users
+	}
+	//get the last one
+	user := users[len(users)-1]
+
+	resp, err := service.Delete(user.ID)
+	if err != nil {
+		//handle error
+	}
+	if !resp.Status {
+		//something undefined went wrong
+	}
+}
+```
+
 You can look at service's [test file](https://github.com/route4me/route4me-go-sdk/blob/master/users/users_test.go) for more implementation details.
