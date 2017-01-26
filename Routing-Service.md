@@ -144,6 +144,29 @@ func main() {
 * One route can have many addresses
 * Each address can have attributes, constraints, and metadata which influence the way the route is sequenced
 
+
+### Search through routes
+
+The example refers to the process of searching for the specified text throughout all routes belonging to the user's account.
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/routing"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &routing.Service{Client: client}
+	routes, err := service.GetTeamRoutes(&RouteQuery{Query: "Tbilisi"})
+	if err != nil {
+		//handle errors
+		return
+	}
+	//do something with routes
+}
+```
+
 ### Getting Route
 
 In order to get a route you need its ID (`route-id`). Not specifying the ID field will result in an error being returned.
@@ -181,7 +204,7 @@ func main() {
 		//handle errors
 		return
 	}
-	//do something with routes
+	//do something with route
 }
 ```
 
