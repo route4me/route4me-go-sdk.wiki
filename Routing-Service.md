@@ -340,6 +340,27 @@ func main() {
 }
 ```
 
+### Sharing a route
+
+Share a route via email.
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/routing"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &routing.Service{Client: client}
+	err := service.ShareRoute("route-id","email@example.com")
+	if err != nil {
+		//handle errors
+		return
+	}
+}
+```
+
 ### Adding destinations to a route
 In order to add destinations to a route You need to know its ids (`route-id`). You can fetch them by calling [`GetTeamRoutes()`](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service#getting-team-routes).
 ```go
