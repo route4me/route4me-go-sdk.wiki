@@ -330,9 +330,16 @@ import (
 )
 
 func main() {
+	//fetch routes to merge
 	client := route4me.NewClient("your-api-key")
 	service := &routing.Service{Client: client}
-	err := service.MergeRoutes("route-id","route2-id")
+	err := service.MergeRoutes(&routing.MergeRequest{
+		RouteIDs:       routes[0].ID + "," + routes[1].ID,
+		RemoveOrigin:   false,
+		DepotAddress:   depot.Addresses[0].AddressString,
+		DepotLatitude:  depot.Addresses[0].Latitude,
+		DepotLongitude: depot.Addresses[0].Longitude,
+	})
 	if err != nil {
 		//handle errors
 		return
