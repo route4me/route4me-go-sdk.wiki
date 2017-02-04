@@ -10,6 +10,7 @@
  * [Multiple Depot Multiple Driver With Time Windows](https://github.com/route4me/route4me-go-sdk/wiki/Single-Driver-Multiple-TimeWindows-12-Stops)
  * [Multiple Depot Multiple Driver With Time Windows \(24 Stops\)](https://github.com/route4me/route4me-go-sdk/wiki/Multiple-Depot,-Multiple-Driver-with-24-Stops,-Time-Window)
 * [Tracking](https://github.com/route4me/route4me-go-sdk/wiki/Tracking-Service)
+* [Geocoding](https://github.com/route4me/route4me-go-sdk/wiki/Geocoding-Service)
 * [Users](https://github.com/route4me/route4me-go-sdk/wiki/Users-Service)
 * [Territories](https://github.com/route4me/route4me-go-sdk/wiki/Territories-Service)
 * [Orders](https://github.com/route4me/route4me-go-sdk/wiki/Orders-Service)
