@@ -39,6 +39,26 @@ func main() {
 }
 ```
 
+### Forward Geocode Addresses in Bulk
+
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/geocoding"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &geocoding.Service{Client: client}
+	resp, err := service.ForwardBulk([]Row{Row{Address:"someaddress"}})
+	if err != nil {
+		//handle error
+	}
+	//do something with the response
+}
+```
+
 ### Reverse Geocode Address
 
 ```go
