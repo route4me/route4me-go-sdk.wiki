@@ -198,4 +198,123 @@ func main() {
 }
 ```
 
+
+### Get config values
+
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/users"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &users.Service{Client: client}
+	values, err := service.GetConfigValues()
+	if err != nil {
+		//handle error
+		return
+	}
+	//process values
+}
+```
+
+### Add config entry
+
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/users"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &users.Service{Client: client}
+	success, err := service.AddConfigEntry("config-test-key-go", "config-test-value-go")
+	if err != nil {
+		// request unsuccessful
+		return
+	}
+	if !success {
+		// couldn't add entry
+		return
+	}
+	// everything went as expected
+}
+```
+
+### Get config entry
+
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/users"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &users.Service{Client: client}
+	value, err := service.GetConfigEntry("config-test-key-go")
+	if err != nil {
+		// request unsuccessful
+		return
+	}
+	// value fetched
+}
+```
+
+### Update config entry
+
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/users"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &users.Service{Client: client}
+	success, err := service.UpdateConfigEntry("config-test-key-go", "config-test-value-go")
+	if err != nil {
+		// request unsuccessful
+		return
+	}
+	if !success {
+		// couldn't edit entry
+		return
+	}
+	// everything went as expected
+}
+```
+
+### Delete config entry
+
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/users"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &users.Service{Client: client}
+	success, err := service.DeleteConfigEntry("config-test-key-go")
+	if err != nil {
+		// request unsuccessful
+		return
+	}
+	if !success {
+		// couldn't delete entry
+		return
+	}
+	// key deleted
+}
+```
+
+
 You can look at service's [test file](https://github.com/route4me/route4me-go-sdk/blob/master/users/users_test.go) for more implementation details.
