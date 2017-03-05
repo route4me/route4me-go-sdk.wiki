@@ -15,3 +15,4 @@
 * [Territories](https://github.com/route4me/route4me-go-sdk/wiki/Territories-Service)
 * [Orders](https://github.com/route4me/route4me-go-sdk/wiki/Orders-Service)
 * [Vehicles](https://github.com/route4me/route4me-go-sdk/wiki/Vehicles-Service)
+* [Telematics](https://github.com/route4me/route4me-go-sdk/wiki/Telematics-Service)
