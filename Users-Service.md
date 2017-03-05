@@ -117,19 +117,22 @@ import (
 func main() {
 	client := route4me.NewClient("your-api-key")
 	service := &users.Service{Client: client}
-	account, err := service.Register(&MemberBase{
-		FirstName:            "John",
-		LastName:             "Example",
-		Email:                "newdispatcher+something@gmail.com",
-		Type:                 SubAccountDispatcher,
-		Password:             "123",
-		HideRouteAddresses:   true,
-		HideVisitedAddresses: true,
+	success, err := service.Create(&Account{
+		Industry:  "Gifting",
+		FirstName: "Olman",
+		LastName:  "Oland",
+		Email:     "ololol@outlook.com",
+		AcceptTOS: true,
+		Password:  "111111",
+		Plan:      "enterprise_plan",
 	})
 	if err != nil {
-		//error occured
+		//error making request
+		return
 	}
-	//do something with member/account
+	if !success {
+		//error occured, while creating an account
+	}
 }
 ```
 
