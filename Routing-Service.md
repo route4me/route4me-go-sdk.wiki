@@ -403,6 +403,34 @@ func main() {
 }
 ```
 
+### Resequence route
+
+In order to resequence the Route you need to have it's id(`route-id`). It's recommended to use [GetTeamRoutes](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service#getting-team-routes) to fetch instances.
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/routing"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &routing.Service{Client: client}
+	updated, err := service.UpdateRoute(&routing.Route{
+		ID:        "route-id",
+		Addresses: []Address{
+			RouteDestinationID: json.Number{`route-destination-id`),
+			SequenceNo: 2,
+		},
+	})
+	if err != nil {
+		//handle errors
+		return
+	}
+	//do something with updated route
+}
+```
+
 ### Duplicating Route
 
 Duplicates the route by accepting `route-id`. The duplicated route has all the same metadata and account ownership information as the original route. However, route notes and visited status flags are not copied into the new route. The name of the new route is automatically appended with the string " (Duplicate)" to indicate that the route is a duplicate route. There is currently no special designation inside the database to indicate that a route originated from another route.
