@@ -347,6 +347,62 @@ func main() {
 }
 ```
 
+### Inserting address into route's optimal position
+
+In order to update the Route you need to have it's id(`route-id`). It's recommended to use [GetTeamRoutes](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service#getting-team-routes) to fetch instances.
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/routing"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &routing.Service{Client: client}
+	updated, err := service.UpdateRoute(&routing.Route{
+		ID:        "route-id",
+		Addresses: []Address{
+		//addresses to add
+		},
+		OptimalPosition: true,
+	})
+	if err != nil {
+		//handle errors
+		return
+	}
+	//do something with updated route
+}
+```
+
+### Inserting address into specific destination
+
+In order to update the Route you need to have it's id(`route-id`). It's recommended to use [GetTeamRoutes](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service#getting-team-routes) to fetch instances.
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/routing"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &routing.Service{Client: client}
+	updated, err := service.UpdateRoute(&routing.Route{
+		ID:        "route-id",
+		Addresses: []Address{
+		//addresses to add
+		},
+		OptimalPosition: false,
+	})
+	if err != nil {
+		//handle errors
+		return
+	}
+	//do something with updated route
+}
+```
+
 ### Duplicating Route
 
 Duplicates the route by accepting `route-id`. The duplicated route has all the same metadata and account ownership information as the original route. However, route notes and visited status flags are not copied into the new route. The name of the new route is automatically appended with the string " (Duplicate)" to indicate that the route is a duplicate route. There is currently no special designation inside the database to indicate that a route originated from another route.
@@ -652,8 +708,9 @@ func main() {
 }
 ```
 
-
 ### Running optimization
+
+### Creating Route
 
 There are multiple configurations of running the route.
 [Examples](https://github.com/route4me/route4me-csharp-sdk/tree/master/Route4MeSDKTest/Examples) from C# SDK might be helpful to understand the whole process.
@@ -751,6 +808,29 @@ func main() {
 		return
 	}
 	//do something with optimization
+}
+```
+
+### Manually Resequence a Route/Resequence all Routes
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/routing"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &routing.Service{Client: client}
+	success, err := service.ResequenceRoute(`route-id`)
+	if err != nil {
+		//handle error
+	}
+	if !success {
+		//something went wrong
+		return
+	}
+	// all okay!
 }
 ```
 
