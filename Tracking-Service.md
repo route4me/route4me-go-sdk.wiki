@@ -51,7 +51,9 @@ func main() {
 ```
 
 ### Getting last location
+
 In order to get last location, you have to acquire `route-id`. [Learn how to do that](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service).
+
 ```go
 import (
 	"github.com/route4me/route4me-go-sdk"
@@ -67,6 +69,53 @@ func main() {
 		//handle errors
 	}
 	//dataObject.TrackingHistory contains all tracking history
+}
+```
+
+### Getting device location history from time range
+
+In order to device's location history, you have to acquire `route-id`. [Learn how to do that](https://github.com/route4me/route4me-go-sdk/wiki/Routing-Service).
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/tracking"
+	"github.com/route4me/route4me-go-sdk/routing" //You might need routing for device type
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &tracking.Service{Client: client}
+	trackingHistory, err := service.GetDeviceLocationHistory(&tracking.TrackingHistoryQuery{
+		TimePeriod: tracking.TimePeriodCustom,
+		StartDate:  unix-time-start-date,
+		EndDate:    unix-time-end-date,
+		RouteID:    `route-id`,
+	})
+	if err != nil {
+		//handle errors
+	}
+	//trackingHistory contains all tracking history
+}
+```
+
+### Getting routee tracking data / asset tracking
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/tracking"
+	"github.com/route4me/route4me-go-sdk/routing" //You might need routing for device type
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &tracking.Service{Client: client}
+	assetTracking, err := service.TrackAssets(`tracking-code`)
+	if err != nil {
+		//handle errors
+	}
+	//assetTracking contains all tracking data
 }
 ```
 
