@@ -106,7 +106,36 @@ func main() {
 ```
 
 ### Register an account
-Registration of a new account.
+Register a new account.
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/users"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &users.Service{Client: client}
+	account, err := service.Register(&users.MemberBase{
+		FirstName:            "John",
+		LastName:             "Example",
+		Email:                "newdispatcher+something@gmail.com",
+		Type:                 users.SubAccountDispatcher,
+		Password:             "123",
+		HideRouteAddresses:   true,
+		HideVisitedAddresses: true,
+	})
+	if err != nil {
+		//error making request
+		return
+	}
+	//do something with the account
+}
+```
+
+### Create an account
+Create a route4me account.
 
 ```go
 import (
@@ -198,6 +227,35 @@ func main() {
 }
 ```
 
+### Register to webinar
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/users"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &users.Service{Client: client}
+	success, err := service.RegisterToWebinar(&WebinarRegistration{
+		EmailAddress: "oooooo@yahoo.com",
+		FirstName:    "First Name",
+		LastName:     "Last Name",
+		PhoneNumber:  "454-454544",
+		CompanyName:  "Company",
+		MemberID:     "123456",
+		WebiinarDate: "2016-06-05 10:00:00",
+	})
+	if err != nil {
+		//handle error
+		return
+	}
+	if success != nil {
+		//unknown error
+	}
+}
+```
 
 ### Get config values
 
