@@ -74,6 +74,7 @@ func main() {
 	}
 	//do something with the response
 }
+```
 
 ### Search Vendors
 
