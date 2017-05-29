@@ -55,6 +55,26 @@ func main() {
 }
 ```
 
+### Compare Vendors
+
+Compares Vendors
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/telematics"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &telematics.Service{Client: client}
+	vendors, err := service.CompareVendors(`vendor-id`,`vendor-id-2`,...)
+	if err != nil {
+		//handle error
+	}
+	//do something with the response
+}
+
 ### Search Vendors
 
 Search through all vendors
