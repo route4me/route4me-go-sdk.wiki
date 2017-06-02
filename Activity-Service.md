@@ -37,6 +37,33 @@ func main() {
 }
 ```
 
+### Getting last activities
+
+In order to fetch activities of a specific route you need to know it's `route-id`. To fetch activities that happened after specific timestamp `Start` parameter has to be applied to `activity.Query`
+
+```go
+import (
+	"github.com/route4me/route4me-go-sdk"
+	"github.com/route4me/route4me-go-sdk/activity"
+)
+
+func main() {
+	client := route4me.NewClient("your-api-key")
+	service := &activity.Service{Client: client}
+	activities, err := service.Get(
+		&activity.Query{
+			RouteID:"route-id",
+			Start: 1495238400, //Start is a timestamp
+		}
+	}
+	if err != nil {
+		t.Error(err)
+	}
+	//do something with activities, it's []Activity
+}
+```
+
+
 ### Logging a specific message
 
 This example demonstrates how to permanently store a specific message directly to the activity feed. For example, this can be used for one or two-way chat.
